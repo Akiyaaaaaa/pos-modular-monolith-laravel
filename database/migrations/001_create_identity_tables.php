@@ -19,15 +19,6 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('hr_employees', function (Blueprint $table) {
-            $table->ulid('id')->primary();
-            $table->ulid('outlet_id')->index();
-            $table->string('employee_code', 50)->unique();
-            $table->string('full_name', 150);
-            $table->string('position', 100);
-            $table->timestamps();
-        });
-
         Schema::create('auth_users', function (Blueprint $table) {
             $table->ulid('id')->primary();
             $table->ulid('employee_id')->nullable();
@@ -35,9 +26,8 @@ return new class extends Migration
             $table->string('password', 255);
             $table->string('pos_pin', 255); // Original request "VARCHAR 6, hashed", using 255 to accommodate hash length
             $table->boolean('is_active')->default(true);
+            $table->boolean('force_change_credentials')->default(true);
             $table->timestamps();
-
-            $table->foreign('employee_id')->references('id')->on('hr_employees')->onDelete('set null');
         });
 
         Schema::create('auth_user_outlets', function (Blueprint $table) {
@@ -57,7 +47,6 @@ return new class extends Migration
     {
         Schema::dropIfExists('auth_user_outlets');
         Schema::dropIfExists('auth_users');
-        Schema::dropIfExists('hr_employees');
         Schema::dropIfExists('core_outlets');
     }
 };
