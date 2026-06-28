@@ -15,7 +15,7 @@ class AuthUser extends Authenticatable
     public $incrementing = false;
 
     protected $fillable = [
-        'id', 'employee_id', 'email', 'password', 'pos_pin', 'is_active',
+        'id', 'employee_id', 'email', 'password', 'pos_pin', 'is_active', 'role_code'
     ];
 
     protected $hidden = [

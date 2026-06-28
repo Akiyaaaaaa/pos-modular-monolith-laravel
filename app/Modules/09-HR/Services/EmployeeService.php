@@ -5,6 +5,7 @@ namespace App\Modules\HR\Services;
 use App\Modules\HR\Models\HrEmployee;
 use App\Exceptions\PosException;
 use App\Modules\HR\Events\EmployeeHired;
+use App\Modules\HR\Events\EmployeeRoleAssigned;
 use Illuminate\Support\Facades\DB;
 
 class EmployeeService
@@ -31,6 +32,9 @@ class EmployeeService
 
             if (isset($data['create_user_account']) && $data['create_user_account'] === true) {
                 event(new EmployeeHired($employee->id, $employee->outlet_id, $data['email']));
+                
+                $employee->load('position');
+                event(new EmployeeRoleAssigned($employee->id, $employee->position?->code));
             }
 
             DB::commit();
@@ -45,6 +49,12 @@ class EmployeeService
     {
         $employee = $this->getEmployeeById($id);
         $employee->update($data);
+        
+        if (isset($data['position_id'])) {
+            $employee->load('position');
+            event(new EmployeeRoleAssigned($employee->id, $employee->position?->code));
+        }
+
         return $employee;
     }
 

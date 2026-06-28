@@ -128,6 +128,7 @@ class IdentitySeeder extends Seeder
                 [
                     'id' => Str::ulid()->toString(),
                     'employee_id' => $employees[0]['id'],
+                    'role_code' => 'SA',
                     'email' => 'superadmin@pos.local',
                     'password' => Hash::make('password'),
                     'pos_pin' => Hash::make('123456'),
@@ -139,6 +140,7 @@ class IdentitySeeder extends Seeder
                 [
                     'id' => Str::ulid()->toString(),
                     'employee_id' => $employees[1]['id'],
+                    'role_code' => 'MGR',
                     'email' => 'manajer@pos.local',
                     'password' => Hash::make('password'),
                     'pos_pin' => Hash::make('123456'),
@@ -150,6 +152,7 @@ class IdentitySeeder extends Seeder
                 [
                     'id' => Str::ulid()->toString(),
                     'employee_id' => $employees[2]['id'],
+                    'role_code' => 'KSR',
                     'email' => 'kasir@pos.local',
                     'password' => Hash::make('password'),
                     'pos_pin' => Hash::make('123456'),

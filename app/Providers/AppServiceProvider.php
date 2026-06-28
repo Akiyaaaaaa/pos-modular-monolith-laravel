@@ -35,5 +35,9 @@ class AppServiceProvider extends ServiceProvider
             \App\Modules\Identity\Events\ShiftClosed::class,
             \App\Modules\Identity\Listeners\CalculateCashDiscrepancy::class
         );
+        \Illuminate\Support\Facades\Event::listen(
+            \App\Modules\HR\Events\EmployeeRoleAssigned::class,
+            \App\Modules\Identity\Listeners\SyncUserRole::class
+        );
     }
 }

@@ -8,7 +8,6 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Auth\AuthenticationException;
 use App\Exceptions\PosException;
-use Throwable;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -19,56 +18,57 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->append(\App\Http\Middleware\LocalizationMiddleware::class);
+        $middleware->alias([
+            'role' => \App\Http\Middleware\CheckRole::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->render(function (Throwable $e, Request $request) {
-            if ($request->is('api/*') || $request->expectsJson() || true) {
-                $responder = new class {
-                    use \App\Traits\ApiResponse;
-                };
+            $responder = new class {
+                use \App\Traits\ApiResponse;
+            };
 
-                if ($e instanceof PosException) {
-                    return $responder->errorResponse(
-                        $e->getMessage(),
-                        $e->getErrorCode(),
-                        null,
-                        $e->getHttpStatus()
-                    );
-                }
-
-                if ($e instanceof ValidationException) {
-                    return $responder->errorResponse(
-                        __('messages.validation_error'),
-                        '4220000',
-                        $e->errors(),
-                        422
-                    );
-                }
-
-                if ($e instanceof NotFoundHttpException) {
-                    return $responder->errorResponse(
-                        __('messages.not_found'),
-                        '4040000',
-                        null,
-                        404
-                    );
-                }
-
-                if ($e instanceof AuthenticationException) {
-                    return $responder->errorResponse(
-                        __('messages.unauthenticated'),
-                        '4010000',
-                        null,
-                        401
-                    );
-                }
-
+            if ($e instanceof PosException) {
                 return $responder->errorResponse(
-                    __('messages.server_error') . ': ' . $e->getMessage(),
-                    '5000000',
+                    $e->getMessage(),
+                    $e->getErrorCode(),
                     null,
-                    500
+                    $e->getHttpStatus()
                 );
             }
+
+            if ($e instanceof ValidationException) {
+                return $responder->errorResponse(
+                    __('messages.validation_error'),
+                    '4220000',
+                    $e->errors(),
+                    422
+                );
+            }
+
+            if ($e instanceof NotFoundHttpException) {
+                return $responder->errorResponse(
+                    __('messages.not_found'),
+                    '4040000',
+                    null,
+                    404
+                );
+            }
+
+            if ($e instanceof AuthenticationException) {
+                return $responder->errorResponse(
+                    __('messages.unauthenticated'),
+                    '4010000',
+                    null,
+                    401
+                );
+            }
+
+            return $responder->errorResponse(
+                __('messages.server_error') . ': ' . $e->getMessage(),
+                '5000000',
+                null,
+                500
+            );
         });
     })->create();

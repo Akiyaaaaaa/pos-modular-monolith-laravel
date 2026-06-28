@@ -30,6 +30,7 @@
             "App\\Modules\\Sync\\": "app/Modules/06-Sync/",
             "App\\Modules\\Media\\": "app/Modules/07-Media/",
             "App\\Modules\\CRM\\": "app/Modules/08-CRM/",
+            "App\\Modules\\HR\\": "app/Modules/09-HR/",
             "Database\\Factories\\": "database/factories/",
             "Database\\Seeders\\": "database/seeders/"
         }
